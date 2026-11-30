@@ -34,7 +34,11 @@ tuple<int, double, double, double, double, double> executar_similaridade(
         }
 
         int mais_similar = encontrarClienteMaisSimilar(S, nCliente, cliente_alvo);
-        double dist = (mais_similar != -1) ? S[cliente_alvo][mais_similar] : 1.0;
+
+        double dist = 1;
+        if (mais_similar != -1) {
+        dist = S[cliente_alvo][mais_similar];
+        }
 
         liberarMatrizDouble(S, nCliente);
         clock_t fim = clock();

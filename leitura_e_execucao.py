@@ -74,7 +74,30 @@ def leitura(caminho_arquivo: str) -> ListaCompras:
 
     return lista
 
+def atividadeUm(codigo_clientes):
+    count = 0
+    for i in codigo_clientes:
+        print(f"[{count}] elemento: {i}")
+        count+=1
 
+def atividadeDois(codigo_cliente):
+    for idx, cod_cli in enumerate(codigo_cliente):
+        print(f"Cliente {cod_cli} -> Indice {idx}")
+
+def atividadeTres(nome_produtos):
+    count = 0
+    for i in nome_produtos:
+        print(f"[{count}] elemento: {i}")
+        count+=1
+
+def atividadeQuatro(codigo_prod):
+    for id,cod_prod in enumerate(codigo_prod):
+        print(f"Cod produto {cod_prod} -> Indice {id}")
+
+def atividadeCinco(cliente,compras):
+    print("\n=== Compras por Cliente (Codigo Original -> Indices Internos dos Produtos) ===")
+    for id, itens in enumerate(compras):
+        print(f"Cliente {cliente[id]} (Indice {id}) comprou: {itens}")
 def main():
     if len(sys.argv) != 2:
         print(f"Uso: python {sys.argv[0]} <dados/dados_venda_cluster_0.csv>")
@@ -90,6 +113,12 @@ def main():
     if n_cliente == 0:
         print("Nenhum cliente carregado.")
         return
+    #-----ATIVIDADE 1------
+    #atividadeUm(lista.codigo_clientes)
+    #atividadeDois(lista.codigo_clientes)
+    #atividadeTres(lista.nome_produtos)
+    #atividadeQuatro(lista.codigo_prod)
+    #atividadeCinco(lista.clientes,lista.compras)
 
     print("\nDigite uma opcao:")
     print("[1] Similaridade pela transposta (Densa - Atividade 2)")
